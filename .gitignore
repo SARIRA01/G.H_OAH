@@ -1,0 +1,80 @@
+# ======================================================================
+# Root .gitignore — OAH monorepo
+#   OAHback/  = Laravel backend
+#   OAHfront/ = React frontend
+#
+# NOTE: nested .gitignore files inside OAHback/ and OAHfront/ (and inside
+# Laravel's storage/, bootstrap/cache, database/) still apply and are kept.
+# These root rules add project-wide safety. No existing rules are removed.
+# ======================================================================
+
+# ---- Secrets / environment files (never commit; keep templates) ----
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.env.local
+.env.*.local
+.env.backup
+.env.production
+.env.staging
+*.env
+
+# ---- Credentials / keys ----
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.keystore
+*.jks
+*.ppk
+*.secret
+id_rsa
+id_rsa.pub
+id_dsa
+id_ecdsa
+id_ed25519
+secrets.json
+secrets.yml
+secrets.yaml
+credentials.json
+.aws/
+.ssh/
+
+# ---- Dependencies ----
+node_modules/
+vendor/
+bower_components/
+jspm_packages/
+.pnp
+.pnp.js
+
+# ---- Build outputs ----
+build/
+dist/
+out/
+OAHfront/build/
+OAHfront/dist/
+OAHback/public/build/
+OAHback/public/hot
+public/build/
+public/hot
+*.tsbuildinfo
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+laravel.log
+
+# ---- OS / editor junk ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+*.swo

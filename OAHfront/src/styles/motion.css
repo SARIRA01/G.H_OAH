@@ -1,0 +1,25 @@
+/* ============================================================
+   Animations désactivées partout sauf la Top Bar (slide-up)
+   ============================================================ */
+*,
+*::before,
+*::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+html {
+  scroll-behavior: auto !important;
+}
+
+.reveal,
+.stagger > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Seule animation autorisée : Top Bar slide-up */
+.topbar-nav {
+  transition: margin-top 0.2s var(--ease), border-color 0.18s var(--ease) !important;
+}

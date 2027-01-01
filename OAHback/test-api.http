@@ -1,0 +1,221 @@
+# ==========================================
+# OAH HOTEL - API TESTS
+# Base URL: http://127.0.0.1:8000/api
+# ==========================================
+
+@baseUrl = http://127.0.0.1:8000/api
+@token = YOUR_TOKEN_HERE
+
+# ==========================================
+# 1. PUBLIC - VISITOR
+# ==========================================
+
+### Get Public Info
+GET {{baseUrl}}/public-info
+Accept: application/json
+
+### Get All Room Types
+GET {{baseUrl}}/room-types
+Accept: application/json
+
+### Get Room Type Details
+GET {{baseUrl}}/room-types/1
+Accept: application/json
+
+### Get All Rooms
+GET {{baseUrl}}/rooms
+Accept: application/json
+
+### Get Room Details
+GET {{baseUrl}}/rooms/1
+Accept: application/json
+
+### Check Room Availability
+GET {{baseUrl}}/rooms/availability?check_in=2026-12-25&check_out=2026-12-28
+Accept: application/json
+
+### Send Contact Message
+POST {{baseUrl}}/contact
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Test Visitor",
+    "email": "visitor@example.com",
+    "subject": "Test Contact",
+    "message": "This is a test message from REST Client."
+}
+
+
+# ==========================================
+# 2. AUTHENTICATION
+# ==========================================
+
+### Register Client
+POST {{baseUrl}}/register
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Test Client",
+    "email": "client@example.com",
+    "password": "Client12345",
+    "password_confirmation": "Client12345"
+}
+
+### Login Admin
+POST {{baseUrl}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "admin@oahhotel.com",
+    "password": "Admin12345"
+}
+
+### Login Client
+POST {{baseUrl}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "client@example.com",
+    "password": "Client12345"
+}
+
+### Get Authenticated User
+GET {{baseUrl}}/user
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{baseUrl}}/logout
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+# ==========================================
+# 3. CLIENT - RESERVATIONS
+# Use CLIENT token
+# ==========================================
+
+### Get My Reservations
+GET {{baseUrl}}/reservations
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Create Reservation
+POST {{baseUrl}}/reservations
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "check_in": "2026-12-25",
+    "check_out": "2026-12-28",
+    "room_ids": [1]
+}
+
+### Get My Reservation Details
+GET {{baseUrl}}/reservations/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Cancel My Reservation
+PATCH {{baseUrl}}/reservations/1/cancel
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+# ==========================================
+# 4. CLIENT - PAYMENTS
+# Use CLIENT token
+# ==========================================
+
+### Create Payment
+POST {{baseUrl}}/payments
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "reservation_id": 1,
+    "amount": 1500,
+    "method": "online"
+}
+
+### Get My Payments
+GET {{baseUrl}}/payments
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get Payment Details
+GET {{baseUrl}}/payments/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+# ==========================================
+# 5. ADMIN / RECEPTIONIST - RESERVATIONS
+# Use ADMIN or RECEPTIONIST token
+# ==========================================
+
+### Get All Reservations
+GET {{baseUrl}}/admin/reservations
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get Reservation Details
+GET {{baseUrl}}/admin/reservations/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Confirm Reservation
+PATCH {{baseUrl}}/admin/reservations/1/confirm
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Check In Reservation
+PATCH {{baseUrl}}/admin/reservations/1/check-in
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Check Out Reservation
+PATCH {{baseUrl}}/admin/reservations/1/check-out
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+# ==========================================
+# 6. ADMIN / RECEPTIONIST - PAYMENTS
+# ==========================================
+
+### Confirm On-Site Payment
+PATCH {{baseUrl}}/payments/1/confirm-onsite
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+# ==========================================
+# 7. ADMIN / RECEPTIONIST - INVOICES
+# ==========================================
+
+### Create Invoice
+POST {{baseUrl}}/invoices
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "reservation_id": 1
+}
+
+### Get Invoices
+GET {{baseUrl}}/invoices
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get Invoice Details
+GET {{baseUrl}}/invoices/1
+Accept: application/json
+Authorization: Bearer {{token}}
